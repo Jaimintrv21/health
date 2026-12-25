@@ -3,8 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ffe5d4">
-<meta name="description" content="A vegetarian, egg-free BMI and protein guide for Indian adults, with a thali builder and practical health guidance.">
 <title>Thali Math: BMI and Protein for Indian Adults</title>
 <meta name="claude:search" content="A vegetarian, egg-free BMI and protein guide for Indian adults. Sliders set BMI and daily limits, and a thali builder totals protein from paneer, skimmed milk, dal, soya and more. Highlighted research links, colourful Indian styling.">
 <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
@@ -36,9 +34,6 @@ a.paper{display:inline-block;margin:6px 6px 0 0;padding:4px 12px;background:var(
 a.paper:hover,a.paper:focus-visible{transform:translate(-2px,-4px) scale(1.06);box-shadow:6px 8px 0 var(--indigo)}
 a.paper.pop{animation:pop .6s}@keyframes pop{50%{transform:scale(1.14)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-.site-footer{margin:56px auto 0;padding:18px 12px 8px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px}
-.site-footer strong{color:var(--indigo);font-weight:700}
 </style>
 </head>
 <body><main>
@@ -205,5 +200,4 @@ function parent(){
 document.addEventListener('input',parent);parent();
 if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pop');o.unobserve(e.target)}}),{threshold:1});document.querySelectorAll('a.paper').forEach(a=>o.observe(a))}
 </script>
-<footer class="site-footer">Made by <strong>Jaimin Trivedi</strong></footer>
 </main></body></html>
