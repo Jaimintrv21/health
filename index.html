@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe5d4">
+<meta name="description" content="A vegetarian, egg-free BMI and protein guide for Indian adults, with a thali builder and practical health guidance.">
+<title>Thali Math: BMI and Protein for Indian Adults</title>
+<meta name="claude:search" content="A vegetarian, egg-free BMI and protein guide for Indian adults. Sliders set BMI and daily limits, and a thali builder totals protein from paneer, skimmed milk, dal, soya and more. Highlighted research links, colourful Indian styling.">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffe5d4;--card:#fff6ef;--ink:#13224a;--mute:#4a5678;--line:#f2c9b0;--indigo:#14286b;--haldi:#ee8a5f;--rani:#c81e2c;--leaf:#4a7fc4;--mark:#d9eafc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Mukta,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:36px 20px 96px}
+h1,h2{font-family:'Yatra One',Georgia,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(34px,8vw,58px);margin:12px 0}h2{font-size:30px;margin:0 0 8px}h3{margin:0 0 4px;font-size:17px}p{margin:6px 0}
+nav a{display:inline-block;margin:0 14px 6px 0;color:var(--indigo);font-weight:700}
+section{margin-top:88px}h2{margin-bottom:18px!important}.m{color:var(--mute);font-size:14px}
+input.num,select{display:block;width:100%;margin-top:6px;padding:8px 14px;font:700 22px Mukta,sans-serif;color:var(--ink);background:var(--mark);border:2px solid var(--rani);border-radius:10px;box-shadow:3px 3px 0 var(--rani);transition:transform .15s,box-shadow .15s}select{font-size:16px}input.num:hover,input.num:focus,select:focus{transform:translate(-2px,-3px) scale(1.04);box-shadow:6px 8px 0 var(--rani)}progress{width:100%;height:18px;accent-color:var(--rani)}h1,h2{color:var(--indigo)}h3{color:var(--rani)}.hero{font:400 72px/1.1 'Yatra One',serif;background:var(--mark);border:3px solid var(--rani);border-radius:20px;display:inline-block;padding:6px 28px}
+.panel{background:var(--card);border:2px solid var(--indigo);border-radius:120px 120px 16px 16px;padding:44px 20px 20px;text-align:center}
+.thali{background:var(--card);border:2px solid var(--leaf);border-radius:28px;padding:28px 22px;box-shadow:6px 6px 0 var(--leaf)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin:28px 0;text-align:left}
+input[type=range]{width:100%;accent-color:var(--indigo)}.thali input[type=range]{accent-color:var(--leaf)}
+select{width:100%;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.big{font:400 58px/1 'Yatra One',serif}
+.band{display:flex;height:14px;border-radius:9px;overflow:hidden;margin-top:26px}
+.pin{position:relative;height:0}.pin i{position:absolute;top:-22px;translate:-50%;font-style:normal;transition:left .3s}
+.n{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}.n div{border:1px dashed var(--line);border-radius:10px;padding:8px}.n b{display:block;font-size:22px}
+button{font:700 16px Mukta,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:20px;padding:4px 13px;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.row span{flex:1}.row small{display:block;color:var(--mute)}
+meter{width:100%;height:20px}
+.box{background:var(--card);border-left:6px solid var(--leaf);border-radius:10px;padding:20px 22px;margin:20px 0}.w{border-color:var(--haldi)}.x{border-color:var(--rani)}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:460px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+a.paper{display:inline-block;margin:6px 6px 0 0;padding:4px 12px;background:var(--mark);color:var(--ink);font-weight:700;border:2px solid var(--indigo);border-radius:8px;text-decoration:none;box-shadow:3px 3px 0 var(--indigo);transition:transform .15s,box-shadow .15s}
+a.paper:hover,a.paper:focus-visible{transform:translate(-2px,-4px) scale(1.06);box-shadow:6px 8px 0 var(--indigo)}
+a.paper.pop{animation:pop .6s}@keyframes pop{50%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.site-footer{margin:56px auto 0;padding:18px 12px 8px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:14px}
+.site-footer strong{color:var(--indigo);font-weight:700}
+</style>
+</head>
+<body><main>
+<nav><a href="#bmi">BMI</a><a href="#protein">Protein thali</a><a href="#parents">For parents</a><a href="#skim">Skimmed milk</a><a href="#papers">Research</a></nav>
+<h1>Namaste. Let’s do some thali math.</h1>
+<p>For Indian adults. Pure vegetarian, no eggs. Your dal is welcome, but it may need company.</p>
+<p class="m">General education, not medical advice. If you are pregnant, breastfeeding, or have diabetes or kidney, liver or heart disease, get your targets from a doctor or dietitian.</p>
+
+<section id="bmi" class="panel">
+<h2>Your BMI, the Indian way</h2>
+<div class="big" id="bv" aria-live="polite"></div><b id="bt"></b>
+<div class="band" aria-hidden="true"><span style="width:17.5%;background:var(--haldi)"></span><span style="width:22.5%;background:var(--leaf)"></span><span style="width:10%;background:var(--haldi)"></span><span style="width:50%;background:var(--rani)"></span></div>
+<div class="pin" aria-hidden="true"><i id="pin">▲</i></div>
+<div class="f">
+<label>Height (cm)<input type="number" class="num" inputmode="decimal" id="ht" min="135" max="200" value="168"></label>
+<label>Weight (kg)<input type="number" class="num" inputmode="decimal" id="wt" min="35" max="150" value="70"></label>
+<label>Waist (cm)<input type="number" class="num" inputmode="decimal" id="ws" min="55" max="140" value="85"></label>
+<label>Age (years)<input type="number" class="num" inputmode="decimal" id="age" min="18" max="90" value="30"></label>
+<label>Sex<select id="sex"><option value="m">Male</option><option value="f">Female</option></select></label>
+<label>Daily activity<select id="act"><option value="1.2">Sitting most of the day</option><option value="1.375">Light: exercise 1–3 days</option><option value="1.55">Moderate: exercise 3–5 days</option><option value="1.725">Very active</option></select></label>
+</div>
+<p id="advice"></p>
+<div class="n" id="limits"></div>
+<p class="m">Indian cut-offs: below 18.5 low, 18.5–22.9 normal, 23–24.9 overweight, 25 and above obese. Waist action level: 90 cm for men, 80 cm for women. BMI cannot tell muscle from fat.</p>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/19582986/" target="_blank" rel="noopener">📄 Asian Indian consensus, 2009</a>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">📄 Mifflin–St Jeor calorie equation</a>
+</section>
+
+<section id="protein" class="thali">
+<h2>Your protein, your dial</h2>
+<p>Answer four questions. Your age, height and weight come from the BMI box above.</p>
+<div class="f">
+<label>1. How active are you?<select id="qa"><option value="0.83">Mostly sitting</option><option value="1">Walk or exercise 1–2 days</option><option value="1.2">Exercise 3–5 days</option><option value="1.4">Hard training most days</option></select></label>
+<label>2. Your main goal?<select id="qg"><option value="0">Stay healthy</option><option value="1.2">Lose fat</option><option value="1.6">Build muscle with weights</option></select></label>
+<label>3. Is your food mostly roti and rice?<select id="qd"><option value="1">Yes</option><option value="0">No, I eat plenty of dal and dairy</option></select></label>
+<label>4. Any kidney disease?<select id="qk"><option value="0">No</option><option value="1">Yes or not sure</option></select></label>
+</div>
+<p aria-live="polite"><span class="big" id="tg"></span> protein a day</p>
+<p class="m" id="ref"></p>
+<h3>Fill your thali</h3>
+<div id="foods"></div>
+<p aria-live="polite"><b id="tot"></b></p>
+<progress id="meter" max="1" value="0" aria-label="Protein eaten against target"></progress>
+<p class="m">Approximate values. Brands and recipes differ, so check the label. A thali total counts only these foods, not vegetables, ghee or oil.</p>
+</section>
+
+<section id="parents" class="thali">
+<h2>For Mummy and Papa</h2>
+<p>Enter one parent’s details. For protein eaten now, add up a normal day in the thali above.</p>
+<div class="f">
+<label>Age (years)<input type="number" class="num" inputmode="decimal" id="pa" min="35" max="90" value="55"></label>
+<label>Height (cm)<input type="number" class="num" inputmode="decimal" id="ph" min="135" max="195" value="160"></label>
+<label>Weight (kg)<input type="number" class="num" inputmode="decimal" id="pw" min="35" max="140" value="75"></label>
+<label>Protein eaten now (g a day)<input type="number" class="num" inputmode="decimal" id="pp" min="10" max="120" value="35"></label>
+</div>
+<div class="box" id="pout" aria-live="polite"></div>
+<p class="m">Protein here is 1.0 g per kg (1.1 from age 65), using the weight at BMI 23 if heavier. This is a rule of thumb. With kidney disease, do not raise protein without a doctor.</p>
+
+<div class="box"><h3>Steps: build up slowly</h3><p>Week 1–2: note their usual count. Then add about 1,000 steps a day every two weeks. In studies, the benefit for lifespan levelled off around 6,000–8,000 steps a day from age 60, and 8,000–10,000 below 60.</p>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/35247352/" target="_blank" rel="noopener">📄 Steps meta-analysis, 2022</a></div>
+<div class="box"><h3>20-minute home workout, no gym</h3><p>Warm up 3 minutes by marching. Then do 2 rounds: 8–10 sit-to-stands from a chair, 8–10 wall push-ups, 10 heel raises holding a support, 8 glute bridges, and 20 seconds standing on one leg near a wall. Finish with 5 minutes of slow cycling or walking.</p></div>
+<div class="box"><h3>Yoga and cycling</h3><p>Try Tadasana, Vrikshasana (hold a wall), Setu Bandhasana and Bhujangasana, then 5 minutes of Anulom Vilom. Cycle 20–30 minutes at a pace where they can still talk. Skip any pose that hurts, and ask a doctor first with high blood pressure, back, neck, eye or knee trouble.</p></div>
+<div class="box w"><h3>Easy tricks</h3><p>Serve vegetables first. Use a smaller plate. Measure oil with a spoon. Add dal or curd to every meal. Walk 10 minutes after lunch and dinner. Keep roasted chana where the biscuits were.</p></div>
+<div class="box"><h3>A simple day</h3>
+<p><b>Breakfast:</b> besan or moong chilla with a glass of skimmed milk.<br><b>Lunch:</b> half the plate vegetables, a katori of dal or chana, curd, 1–2 rotis.<br><b>Evening:</b> roasted chana or a few peanuts, instead of farsan and biscuits.<br><b>Dinner:</b> low-fat paneer, tofu or soya sabzi with vegetables and a small portion of roti or rice.</p></div>
+<div class="box"><h3>Movement and sleep</h3>
+<p>Build up to 150–300 minutes of brisk walking a week, plus strength work on 2 or more days: sit-to-stand from a chair, wall push-ups, light weights. From 65, add balance practice on 3 days. Start with 10 minutes if they are new to it. Aim for 7–8 hours of sleep.</p>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/33239350/" target="_blank" rel="noopener">📄 WHO activity guidelines, 2020</a></div>
+<div class="box"><h3>If they are overweight</h3>
+<p>Start with losing 5% of body weight over a few months, not a crash diet. Cut sweet chai, sweets, fried snacks and extra oil first. Keep salt under 5 g a day and do not smoke or chew tobacco.</p>
+<p>Lifestyle change lowered diabetes risk in high-risk adults, including in an Indian trial.</p>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/16391903/" target="_blank" rel="noopener">📄 Indian Diabetes Prevention Programme, 2006</a>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/11832527/" target="_blank" rel="noopener">📄 US Diabetes Prevention Program, 2002</a></div>
+<div class="box w"><h3>Check with a doctor</h3>
+<p>Ask about blood pressure, blood sugar or HbA1c, cholesterol, kidney function, and vitamin B12 and D. Go before starting if they have diabetes, heart or kidney disease, knee or back trouble, or take regular medicines.</p>
+<p><b>Do not wait:</b> chest pain, unusual breathlessness, fainting, or sudden weakness on one side needs emergency care (call 112). Weight loss without trying needs a doctor soon.</p></div>
+</section>
+
+<section>
+<h2>Paneer by brand</h2>
+<div class="wrap"><table><tr><th>Per 100 g</th><th>Protein</th><th>Fat</th><th>kcal</th></tr>
+<tr><td><b>iD Fresh High Protein</b></td><td>28 g</td><td>3 g</td><td>163</td></tr>
+<tr><td><b>Amul High Protein</b></td><td>25 g</td><td>6 g</td><td>170</td></tr>
+<tr><td><b>Milky Mist High Protein Low Fat</b></td><td>25 g</td><td>7 g</td><td>190</td></tr>
+<tr><td>Gowardhan Classic Block (full fat)</td><td>18 g</td><td>23 g</td><td>287</td></tr></table></div>
+<p class="m">Label figures as listed online in December 2026. Recipes change, so read your pack. Gowardhan here is the regular block, not a low-fat one.</p>
+<a class="paper" href="https://in.openfoodfacts.org/product/8906020581876/high-protein-paneer-id-fresh" target="_blank" rel="noopener">🏷️ iD label</a>
+<a class="paper" href="https://shop.amul.com/en/product/amul-high-protein-paneer-400-g-or-pack-of-2" target="_blank" rel="noopener">🏷️ Amul label</a>
+<a class="paper" href="https://www.fatsecret.co.in/calories-nutrition/milky-mist/high-protein-low-fat-paneer/100g?frc=True" target="_blank" rel="noopener">🏷️ Milky Mist listing</a>
+<a class="paper" href="https://cleanplate.in/blog/best-paneer-in-india" target="_blank" rel="noopener">🏷️ Brand comparison</a>
+<div class="box"><h3>Greek yogurt facts</h3><p>It is curd with much of the whey strained out, so protein is concentrated: plain low-fat types give about 10 g per 100 g, roughly double or more of ordinary curd. Home version: hang curd in a muslin cloth in the fridge (hung curd).</p><p>Flavoured cups often add sugar, and some “Greek style” ones are only thickened. Pick plain, and check for at least 8 g protein per 100 g.</p></div>
+</section>
+
+<section id="life">
+<h2>A healthy lifestyle, in five habits</h2>
+<div class="box"><p><b>Eat:</b> half a plate of vegetables, protein at every meal, whole grains or millets.<br><b>Move:</b> walk daily and train muscles twice a week.<br><b>Sleep:</b> 7–8 hours at regular times.<br><b>Calm:</b> 10 minutes of breathing, prayer or meditation; stay in touch with friends.<br><b>Avoid:</b> tobacco and alcohol.</p></div>
+<div class="box w"><h3>Good to know</h3><p>Muscle declines with age, and strength training slows that loss. High blood pressure and high sugar often have no symptoms, so test even when feeling fine. Sunlight helps make vitamin D. Vitamin B12 is often low on vegetarian diets.</p></div>
+</section>
+
+<section id="skim">
+<h2>What is skimmed milk?</h2>
+<div class="box"><p>Milk with almost all the cream removed. Under the FSSAI standard it has no more than 0.5% fat. It keeps the milk protein and calcium, so a 250 ml glass gives about 8–9 g protein for about 90 kcal.</p>
+<p><b>Is it good? Yes, for most adults</b> who want protein with little saturated fat. It loses vitamin A and D along with the cream, so prefer a fortified pack. It still has lactose, and it is not for people with milk allergy.</p>
+<a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/17413102/" target="_blank" rel="noopener">📄 Skim milk vs soy after weight training, 2007</a>
+<p class="m">A small study in young men: milk led to more muscle protein gain than a matched soy drink. Soy helped too.</p></div>
+</section>
+
+<section>
+<h2>Adult myths, checked</h2>
+<div class="box"><h3>“Protein will damage my kidneys.”</h3><p>In healthy adults, higher-protein diets did not change kidney function differently from lower ones. The evidence quality was rated low, and this does not apply to kidney disease.</p><a class="paper" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6236074" target="_blank" rel="noopener">📄 Devries et al., 2018</a></div>
+<div class="box"><h3>“Soya lowers men’s testosterone.”</h3><p>A meta-analysis of 41 studies found no effect of soy protein or isoflavones on testosterone or oestrogen in men.</p><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/33383165/" target="_blank" rel="noopener">📄 Reed et al., 2021</a></div>
+<div class="box w"><h3>“Vegetarian food covers protein automatically.”</h3><p>Not always. In a study of endurance athletes, vegetarians had less usable protein than non-vegetarians. Mix dal, dairy, soya and grains.</p><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/31835510/" target="_blank" rel="noopener">📄 Protein quality study, 2019</a></div>
+</section>
+
+<section>
+<h2>Kitchen rules</h2>
+<div class="box w"><h3>Fats</h3><p>Keep total fat within 30% of calories, saturated fat under 10% and trans fat under 1%. Go easy on ghee, butter and reheated frying oil; avoid vanaspati.</p><a class="paper" href="https://www.who.int/news/item//17-07-2023-who-updates-guidelines-on-fats-and-carbohydrates" target="_blank" rel="noopener">📄 WHO fat guideline, 2023</a></div>
+<div class="box"><h3>Fibre and sugar</h3><p>Aim for at least 25 g fibre and 400 g of fruit and vegetables a day. Keep added sugar low.</p><a class="paper" href="https://nin.res.in/downloads/DGI_Booklet_English_CMYK.pdf" target="_blank" rel="noopener">📄 ICMR-NIN dietary guidelines, 2024</a></div>
+<div class="box w"><h3>Aspartame and protein powder</h3><p>Aspartame’s daily limit is 40 mg per kg; it is also classed “possibly carcinogenic” on limited evidence, and people with PKU must avoid it. For protein, ICMR-NIN prefers food over supplements.</p><a class="paper" href="https://www.who.int/news/item/14-07-2023-aspartame-hazard-and-risk-assessment-results-released" target="_blank" rel="noopener">📄 WHO aspartame review, 2023</a></div>
+</section>
+
+<section id="papers">
+<h2>Five protein papers worth opening</h2>
+<div class="box"><h3>WHO/FAO/UNU, 2007</h3><p>0.83 g per kg a day covers nearly all healthy adults. It is a floor, not a training target.</p><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/18330140/" target="_blank" rel="noopener">📄 Open on PubMed</a></div>
+<div class="box"><h3>ICMR-NIN, 2020</h3><p>Recommends 0.83 g per kg for Indians, and about 1 g where the diet is mostly cereal.</p><a class="paper" href="https://www.nin.res.in/rdabook/brief_note.pdf" target="_blank" rel="noopener">📄 Official summary (PDF)</a></div>
+<div class="box"><h3>Sports nutrition position stand, 2017</h3><p>About 1.4–2.0 g per kg suits most people who exercise.</p><a class="paper" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153" target="_blank" rel="noopener">📄 Jäger et al.</a></div>
+<div class="box"><h3>Meta-analysis of 49 trials, 2018</h3><p>Extra protein adds modest muscle with weight training; gains level off near 1.6 g per kg.</p><a class="paper" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/" target="_blank" rel="noopener">📄 Morton et al.</a></div>
+<div class="box"><h3>PROT-AGE, 2013</h3><p>People over 65 generally need 1.0–1.2 g per kg. Severe kidney disease is an exception.</p><a class="paper" href="https://pubmed.ncbi.nlm.nih.gov/23867520/" target="_blank" rel="noopener">📄 Bauer et al.</a></div>
+</section>
+
+<script>
+const $=i=>document.getElementById(i),R=Math.round;
+// name, serving, protein g, fat g, kcal
+const F=[['Greek yogurt, plain low-fat','100 g',10,.5,60],['High-protein low-fat paneer','100 g',25,6,170],['Skimmed milk','250 ml',8.5,.5,90],['Curd','200 g',7,6,120],['Dal','30 g dry, 1 katori',7,.5,100],['Chana or rajma','40 g dry',8,2,140],['Soya chunks','30 g dry',15.5,.3,100],['Tofu','100 g',10,5,95],['Peanuts','30 g',7.5,14,170],['Roti','2 medium',6,2,200]];
+const q=F.map(()=>0);let target=0;
+$('foods').innerHTML=F.map((f,i)=>`<div class="row"><span>${f[0]}<small>${f[1]}: ${f[2]} g protein, ${f[4]} kcal</small></span><button data-i="${i}" data-d="-1" aria-label="Remove ${f[0]}">−</button><b id="q${i}">0</b><button data-i="${i}" data-d="1" aria-label="Add ${f[0]}">+</button></div>`).join('');
+function calc(){
+ const h=$('ht').value/100,w=+$('wt').value,a=+$('age').value,male=$('sex').value==='m',bmi=+(w/h/h).toFixed(1);
+ if(!['ht','wt','ws','age'].every(i=>$(i).checkValidity()&&$(i).value)){$('bv').textContent='–';$('bt').textContent='Enter height 135–200, weight 35–150, waist 55–140, age 18–90';$('advice').textContent='';$('limits').innerHTML='';target=0;$('tg').textContent='–';$('ref').textContent='';thali();return}
+ $('bv').textContent=bmi.toFixed(1);
+ $('bt').textContent=bmi<18.5?'Low weight':bmi<23?'Normal':bmi<25?'Overweight':'Obese range';
+ $('pin').style.left=Math.max(0,Math.min(100,(bmi-15)*5))+'%';
+ $('advice').textContent=`Normal weight for your height: about ${(18.5*h*h).toFixed(1)}–${(22.9*h*h).toFixed(1)} kg.`+(+$('ws').value>=(male?90:80)?' Your waist is at or above the action level, so consider a health check.':'');
+ const kcal=(10*w+625*h-5*a+(male?5:-161))*$('act').value;
+ $('limits').innerHTML=[[R(kcal),'kcal to maintain'],['≤'+R(kcal*.3/9)+' g','total fat'],['<'+R(kcal*.1/9)+' g','saturated fat'],['≥25 g','fibre']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('');
+ const ref=bmi>=25?23*h*h:w,k=Math.max(+$('qa').value,+$('qg').value,+$('qd').value,a>=65?1.1:.83),kid=$('qk').value==='1';target=kid?0:R(ref*k);
+ $('tg').textContent=kid?'Ask your doctor':target+' g';
+ $('ref').textContent=kid?'With kidney disease the right amount may be lower, so no target is shown.':`${k} g × ${R(ref)} kg`+(bmi>=25?' (weight at BMI 23, this page’s rule of thumb)':'')+`. About ${R(target/4)} g in each of 4 meals.`;
+ thali();
+}
+function thali(){
+ const s=j=>F.reduce((t,f,i)=>t+f[j]*q[i],0),p=s(2);
+ $('tot').textContent=`${R(p)} g protein, ${R(s(4))} kcal, ${R(s(3))} g fat. `+(!target?'':p>=target?'Target reached. Shabash!':`${R(target-p)} g to go.`);
+ $('meter').max=target||1;$('meter').value=target?p:0;
+}
+document.addEventListener('click',e=>{const d=e.target.dataset;if(d.i){q[d.i]=Math.max(0,q[d.i]+ +d.d);$('q'+d.i).textContent=q[d.i];thali()}});
+document.addEventListener('input',calc);calc();
+function parent(){
+ if(!['pa','ph','pw','pp'].every(i=>$(i).checkValidity()&&$(i).value)){$('pout').textContent='Enter age 35–90, height 135–195, weight 35–140 and protein 10–120.';return}
+ const a=+$('pa').value,h=$('ph').value/100,w=+$('pw').value,now=+$('pp').value,b=+(w/h/h).toFixed(1),t=R((b>=25?23*h*h:w)*(a>=65?1.1:1)),g=t-now;
+ const fix=b<18.5?['See a doctor to find the cause','Eat 3 meals and 2 snacks with dal, milk, paneer and nuts','Do gentle strength work']:b<23?['Keep walking daily','Strength train twice a week','Check weight monthly']:['Swap sweet chai, sweets and fried snacks first','Walk after meals and build up steps','Strength train twice a week','Recheck weight and waist every month'];
+ $('pout').innerHTML=`<p>Their BMI</p><div class="hero">${b.toFixed(1)}</div><h3>${b<18.5?'Low weight':b<23?'Normal':b<25?'Overweight':'Obese range'}</h3><p>Healthy weight for this height: ${(18.5*h*h).toFixed(0)}–${(22.9*h*h).toFixed(0)} kg. ${b>=23?`First goal: lose about ${(w*.05).toFixed(1)} kg.`:''}</p><p><b>How to fix it</b></p><ul>${fix.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Protein target: ${t} g a day.</b> ${g>0?`Short by ${g} g. Add one at a time: a glass of skimmed milk (8.5 g), 50 g high-protein paneer (about 12 g), 30 g soya chunks (15 g) or a katori of dal (7 g).`:'They are meeting it.'}</p>`;
+}
+document.addEventListener('input',parent);parent();
+if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('pop');o.unobserve(e.target)}}),{threshold:1});document.querySelectorAll('a.paper').forEach(a=>o.observe(a))}
+</script>
+<footer class="site-footer">Made by <strong>Jaimin Trivedi</strong></footer>
+</main></body></html>
